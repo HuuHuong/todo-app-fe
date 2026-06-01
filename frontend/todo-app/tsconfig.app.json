@@ -1,0 +1,81 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+
+    "useDefineForClassFields": true,
+
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+
+    "module": "ESNext",
+
+    "skipLibCheck": true,
+
+    "moduleResolution": "bundler",
+
+    "allowImportingTsExtensions": true,
+
+    "resolveJsonModule": true,
+
+    "isolatedModules": true,
+
+    "moduleDetection": "force",
+
+    "noEmit": true,
+
+    "jsx": "react-jsx",
+
+    "strict": true,
+
+    "noUnusedLocals": false,
+
+    "noUnusedParameters": false,
+
+    "noFallthroughCasesInSwitch": true,
+
+    "allowSyntheticDefaultImports": true,
+
+    "esModuleInterop": true,
+
+    "baseUrl": ".",
+
+    "paths": {
+      "@assets/*": ["src/assets/*"],
+
+      "@themes": ["src/themes/index"],
+      "@themes/*": ["src/themes/*"],
+
+      "@common": ["src/common/index"],
+      "@common/*": ["src/common/*"],
+
+      "@types": ["src/types/index"],
+
+      "@utils": ["src/utils/index"],
+      "@utils/*": ["src/utils/*"],
+
+      "@config/*": ["src/config/*"],
+
+      "@components": ["src/components/index"],
+      "@components/*": ["src/components/*"],
+
+      "@pages/*": ["src/pages/*"],
+
+      "@hooks/*": ["src/hooks/*"],
+
+      "@services/*": ["src/services/*"],
+
+      "@api/*": ["src/api/*"],
+
+      "@store/*": ["src/store/*"],
+
+      "@networking/*": ["src/networking/*"],
+
+      "@redux/*": ["src/redux/*"],
+
+      "@routers/*": ["src/routers/*"],
+
+      "@screens/*": ["src/screens/*"]
+    }
+  },
+
+  "include": ["src"]
+}
