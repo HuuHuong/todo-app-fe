@@ -13,6 +13,7 @@ export function useFunctions() {
   const [arrayTodo, setArrayTodo] = useState<Todo[]>([]);
   const [filter, setFilter] = useState<TodoFilter>("all");
   const [inputValue, setInputValue] = useState("");
+  const [descriptionValue, setDescriptionValue] = useState("");
   const [addingTodo, setAddingTodo] = useState(false);
   const [deletingId, setDeletingId] = useState<number | null>(null);
   const [togglingId, setTogglingId] = useState<number | null>(null);
@@ -59,15 +60,20 @@ export function useFunctions() {
   // useEventCallback for adding a task
   const handleAdd = useEventCallback(() => {
     const title = inputValue.trim();
+    const description = descriptionValue.trim();
     if (!title || addingTodo) return;
     setAddingTodo(true);
     dispatch(
       todoActions.createData({
-        data: { title },
+        data: {
+          title,
+          description: description || undefined,
+        },
         onSuccess: (todo: Todo) => {
           setArrayTodo((prev) => [todo, ...prev]);
           dispatch(appActions.addTodo(todo));
           setInputValue("");
+          setDescriptionValue("");
           setAddingTodo(false);
         },
         onError: () => setAddingTodo(false),
@@ -75,9 +81,9 @@ export function useFunctions() {
     );
   });
 
-  // useEventCallback for keydown (enter key)
+  // useEventCallback for keydown (enter key submits title)
   const handleKeyDown = useEventCallback((e: React.KeyboardEvent) => {
-    if (e.key === "Enter") {
+    if (e.key === "Enter" && !e.shiftKey) {
       handleAdd();
     }
   });
@@ -131,11 +137,16 @@ export function useFunctions() {
     setInputValue(value);
   });
 
+  const handleDescriptionChange = useEventCallback((value: string) => {
+    setDescriptionValue(value);
+  });
+
   return {
     arrayTodo,
     loading,
     filter,
     inputValue,
+    descriptionValue,
     addingTodo,
     deletingId,
     togglingId,
@@ -149,5 +160,6 @@ export function useFunctions() {
     handleDelete,
     setFilter: handleFilterChange,
     setInputValue: handleInputChange,
+    setDescriptionValue: handleDescriptionChange,
   };
 }

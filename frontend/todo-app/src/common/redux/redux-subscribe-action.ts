@@ -131,7 +131,7 @@ const _callActionListeners = (
     }
   }
 };
-export const subscribeActionMiddleware: Middleware =
+export const subscribeActionMiddleware: any =
   (_storeApi: MiddlewareAPI) =>
   (next: Dispatch) =>
   <A extends Action>(action: A) => {
